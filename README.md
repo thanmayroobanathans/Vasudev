@@ -1,36 +1,47 @@
 # Vasu
 
-Thoughts of Thanmay, flowing downhill. Plain HTML, CSS and JavaScript with no build step, hosted free on GitHub Pages.
+A personal writing site, "thoughts of Thanmay, flowing downhill". It has a reading site for visitors, a terminal-style writing space for the author, and optional end-to-end encrypted "locked" thoughts. Plain HTML, CSS and JavaScript with no build step, hosted for free on GitHub Pages.
 
-## Put it online
+**Live site:** https://thanmayroobanathans.github.io/Vasudev/
 
-1. On GitHub, create a public repository called `Vasudev` and upload everything in this folder.
-2. Open Settings → Pages, choose **Deploy from a branch**, pick `main` and `/ (root)`, then click Save.
-3. After about a minute the site is at `https://thanmayroobanathans.github.io/Vasudev/`.
+## Features
 
-## Your writing space
+- **Reading site** (`index.html`) whose colours follow the reader's local time of day (`sky.js`).
+- **Writing space** (`write.html`) that publishes posts by committing to this repository through the GitHub API, so no server is needed.
+- **Locked thoughts**, encrypted in the browser before they reach GitHub (see *Security*).
+- **Extra pages:** a "now" page and a bookshelf.
 
-Go to `https://thanmayroobanathans.github.io/Vasudev/write.html`.
+## Deployment
 
-The first time, create a key for it:
+1. Create a public repository named `Vasudev` and add these files.
+2. Under *Settings → Pages*, choose **Deploy from a branch**, select `main` and `/ (root)`, and save.
+3. After about a minute the site is available at `https://thanmayroobanathans.github.io/Vasudev/`.
 
-1. GitHub → Settings → Developer settings → Personal access tokens → **Fine-grained tokens** → Generate new token.
+## Writing
+
+Open `https://thanmayroobanathans.github.io/Vasudev/write.html`. On first use, connect it to GitHub with a token:
+
+1. GitHub → *Settings → Developer settings → Personal access tokens → Fine-grained tokens* → **Generate new token**.
 2. Repository access: **Only select repositories** → `Vasudev`.
 3. Permissions: **Contents → Read and write**. Leave everything else off.
 4. Copy the token, type `connect` in the writing space and paste it.
 
-Turn on two-factor authentication for your GitHub account. Anyone without your token can see the writing page but can't change anything.
+**Commands:** `write`, `list`, `edit 2`, `remove 2`, `now`, `book`, `connect`, `leave`, `clear`, `help`.
 
-Commands: `write`, `list`, `edit 2`, `remove 2`, `now`, `book`, `connect`, `leave`, `clear`, `help`.
+## Security
 
-## Locked thoughts
+- Anyone can open the writing page, but nothing can be changed without the token. Enable two-factor authentication on the GitHub account.
+- **Locked thoughts** are encrypted in the browser with AES-256-GCM. The key is derived from your passphrase with PBKDF2 (600,000 iterations). Only the ciphertext is committed, under a random file name, so neither the title nor the text appears in the repository. The passphrase is never stored: if it is lost, the thought cannot be recovered.
 
-A locked thought is encrypted in your browser (AES-256-GCM, with the key stretched by PBKDF2, 600,000 rounds) before it reaches GitHub. Only the sealed box is stored, and its file name is random, so neither the title nor the words show in the repository. The key is never saved anywhere. Lose it and the thought stays closed for good.
+## Project structure
 
-## Files
-
-- `index.html`: the reading site
-- `write.html`: the writing space
-- `sky.js`: colours that follow the reader's local time
-- `lock.js`: encryption for locked thoughts
-- `posts/`: your thoughts (`index.json` is the river, plus `now.md` and `shelf.json`)
+| Path | Purpose |
+|---|---|
+| `index.html` | Reading site |
+| `write.html` | Writing space |
+| `sky.js` | Time-of-day colours |
+| `lock.js` | Encryption for locked thoughts |
+| `posts/index.json` | The list of thoughts ("the river") |
+| `posts/now.md` | The "now" page |
+| `posts/shelf.json` | The bookshelf |
+| `posts/*.md` | Individual thoughts |
