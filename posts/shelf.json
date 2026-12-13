@@ -1,3 +1,9 @@
 {
-  "books": []
+  "books": [
+    {
+      "title": "Siddhartha",
+      "author": "Hermann Hesse",
+      "line": "I am reading..."
+    }
+  ]
 }
