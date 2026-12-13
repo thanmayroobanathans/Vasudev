@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vasu</title>
+<meta name="claude:search" content="Vasu is a personal philosophy blog where thoughts flow down a river beneath mountains. The sky, sun and colours follow the reader's local time, from sunrise to night. Posts carry no dates; some are locked with a passphrase. A calm essay blog in the spirit of founder memos.">
+<meta name="description" content="Vasu: thoughts of Thanmay, flowing downhill.">
+<meta name="theme-color" content="#5fb1e6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300..600,100&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+<style>
+:root{--skyTop:#5fb1e6;--skyLow:#cfe9f7;--far:#a1c0cf;--mid:#6f93a6;--near:#486b7e;--river:#4f9fcf;--sun:#fffbe8;--paper:#f2f7fa;--ink:#14232e;--soft:#4f6472;--title:#0f2636;--disp:'Fraunces',Georgia,serif;--body:'Literata',Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.7 var(--body);overflow-x:clip;transition:background 2s,color 2s}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--river);outline-offset:3px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;height:min(78vh,720px);min-height:460px;overflow:hidden;background:var(--skyTop);transition:height .8s ease}
+body.reading .hero{height:min(46vh,420px);min-height:300px}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.top{position:relative;z-index:2;max-width:1240px;margin:0 auto;padding:22px clamp(18px,4vw,48px);display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;color:var(--title)}
+.top nav{display:flex;gap:6px;flex-wrap:wrap}
+.top nav a{font:500 15px/1 var(--body);text-decoration:none;padding:12px 14px;border-radius:999px}
+.top nav a[aria-current]{background:color-mix(in srgb,var(--title) 14%,transparent)}
+.mark{font:500 18px/1 var(--disp);text-decoration:none;letter-spacing:.01em}
+.name{position:relative;z-index:2;max-width:1240px;margin:0 auto;padding:clamp(20px,7vh,80px) clamp(18px,4vw,48px) 0;color:var(--title)}
+.name h1{margin:0;font:300 clamp(84px,17vw,200px)/.9 var(--disp);font-variation-settings:'SOFT' 100,'opsz' 144;letter-spacing:-.03em}
+.name p{margin:14px 0 0;max-width:30ch;font:400 clamp(18px,2.2vw,22px)/1.45 var(--body);font-style:italic}
+body.reading .name h1{font-size:clamp(64px,10vw,120px)}
+#ripple{animation:flow 9s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-240}}
+</style>
+<header class="hero">
+  <svg viewBox="0 0 1440 720" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--skyTop)"/><stop offset="1" stop-color="var(--skyLow)"/></linearGradient>
+      <radialGradient id="glow"><stop offset="0" stop-color="var(--sun)" stop-opacity=".55"/><stop offset="1" stop-color="var(--sun)" stop-opacity="0"/></radialGradient>
+      <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--river)" stop-opacity=".75"/><stop offset="1" stop-color="var(--river)"/></linearGradient>
+    </defs>
+    <rect width="1440" height="720" fill="url(#sky)"/>
+    <g id="stars" fill="#fff" style="transition:opacity 2s"></g>
+    <g id="sun" style="transition:opacity 2s"><circle r="150" fill="url(#glow)"/><circle r="46" fill="var(--sun)"/></g>
+    <g id="moon" style="transition:opacity 2s"><circle r="110" fill="url(#glow)"/><circle r="30" fill="var(--sun)"/><circle r="27" cx="12" cy="-8" fill="var(--skyTop)"/></g>
+    <path fill="var(--far)" d="M0 470 L120 400 L230 440 L380 300 L470 360 L560 280 L700 390 L820 330 L960 410 L1080 290 L1200 380 L1320 330 L1440 400 V720 H0Z"/>
+    <path fill="var(--mid)" d="M0 540 L150 450 L260 500 L420 390 L560 480 L660 430 L760 500 L900 420 L1040 500 L1180 430 L1300 490 L1440 450 V720 H0Z"/>
+    <path fill="var(--near)" d="M0 610 L180 520 L330 580 L520 500 L640 560 L700 545 L760 560 L900 505 L1080 590 L1260 525 L1440 600 V720 H0Z"/>
+    <path fill="url(#water)" d="M712 548 C705 580 690 600 668 628 C640 664 600 690 560 720 H900 C850 692 790 664 760 630 C738 604 724 580 718 548Z"/>
+    <path id="ripple" d="M714 560 C706 600 670 640 640 680 M722 570 C740 610 790 650 820 700" fill="none" stroke="var(--paper)" stroke-opacity=".5" stroke-width="2" stroke-dasharray="14 26" stroke-linecap="round"/>
+    <path fill="var(--paper)" d="M0 700 C300 690 520 706 600 720 H0Z M1440 698 C1150 690 920 706 860 720 H1440Z" opacity=".9"/>
+  </svg>
+  <div class="top">
+    <a class="mark" href="#">Vasu</a>
+    <nav aria-label="Sections">
+      <a href="#" data-v="river">River</a>
+      <a href="#shelf" data-v="shelf">Shelf</a>
+      <a href="#flowing-now" data-v="now">Flowing now</a>
+    </nav>
+  </div>
+  <div class="name">
+    <h1 id="h1">Vasu</h1>
+    <p id="sub">Thoughts of Thanmay, flowing downhill.</p>
+  </div>
+</header>
+
+<style>
+main{max-width:760px;margin:0 auto;padding:clamp(28px,6vw,64px) clamp(18px,4vw,32px) 40px}
+.river{list-style:none;margin:0;padding:0 0 0 34px;position:relative}
+.river::before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:3px;border-radius:3px;background:linear-gradient(var(--river),color-mix(in srgb,var(--river) 30%,transparent))}
+.river li{position:relative;padding:0 0 44px}
+.river li::before{content:"";position:absolute;left:-31px;top:14px;width:13px;height:13px;border-radius:50%;background:var(--paper);border:3px solid var(--river)}
+.river a{display:block;text-decoration:none;border-radius:10px}
+.river h2{margin:0 0 6px;font:400 clamp(26px,4vw,34px)/1.15 var(--disp);font-variation-settings:'SOFT' 100;letter-spacing:-.01em}
+.river a:hover h2{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;text-decoration-color:var(--river)}
+.river p{margin:0;color:var(--soft)}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.tags span{font-size:14px;color:var(--soft);padding:2px 10px;border-radius:999px;background:color-mix(in srgb,var(--river) 14%,transparent)}
+.locked h2{font-style:italic}
+.empty{color:var(--soft);font-style:italic}
+article h2.t{margin:0 0 28px;font:400 clamp(36px,6vw,54px)/1.08 var(--disp);font-variation-settings:'SOFT' 100;letter-spacing:-.015em}
+.prose p{margin:0 0 1.15em}
+.prose h2,.prose h3{font:500 26px/1.25 var(--disp);margin:1.6em 0 .5em}
+.prose blockquote{margin:1.4em 0;padding:0 0 0 20px;border-left:3px solid var(--river);font-style:italic;color:var(--soft)}
+.prose img{max-width:100%;border-radius:8px}
+.prose a{text-decoration-color:var(--river);text-underline-offset:3px}
+.back{display:inline-block;margin:44px 0 0;padding:10px 0;font-size:16px;color:var(--soft)}
+.unlock{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.unlock input{flex:1 1 220px;font:16px var(--body);padding:12px 14px;border-radius:10px;border:1px solid color-mix(in srgb,var(--ink) 25%,transparent);background:transparent;color:var(--ink)}
+button{font:600 16px var(--body);padding:12px 20px;min-height:44px;border-radius:999px;border:0;background:var(--river);color:#fff;cursor:pointer}
+.msg{color:var(--soft);min-height:1.7em;margin:10px 0 0}
+.books{list-style:none;padding:0;margin:0;display:grid;gap:26px}
+.books b{font:500 24px/1.2 var(--disp);display:block}
+.books i{color:var(--soft)}
+.books p{margin:6px 0 0}
+</style>
+<main id="view" aria-live="polite">
+  <p class="empty">The river is filling…</p>
+</main>
+
+<style>
+footer{max-width:760px;margin:0 auto;padding:30px clamp(18px,4vw,32px) 60px;color:var(--soft);font-size:15px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid color-mix(in srgb,var(--ink) 12%,transparent)}
+footer a{color:var(--soft);padding:10px 0}
+</style>
+<footer>
+  <span>Nothing here is dated. It flows.</span>
+  <span><a href="../portfolio/">Things I build</a> &nbsp; <a href="write.html">Write</a></span>
+</footer>
+
+<script src="sky.js"></script>
+<script src="lock.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+<script>
+{
+  const q = new URLSearchParams(location.search).get('sky');
+  const tick = () => Sky.apply(q ? +q : null);
+  Sky.stars(document.getElementById('stars'), 140);
+  tick(); setInterval(tick, 60000);
+
+  const view = document.getElementById('view');
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const md = s => window.marked && window.DOMPurify ? DOMPurify.sanitize(marked.parse(s)) : '<p>' + esc(s).replace(/\n\n/g, '</p><p>') + '</p>';
+  const get = async (p, type) => { const r = await fetch(p, { cache: 'no-cache' }); if (!r.ok) throw new Error(p); return type === 'json' ? r.json() : r.text(); };
+  let index = null;
+  const loadIndex = async () => index || (index = (await get('posts/index.json', 'json')).thoughts || []);
+
+  function nav(v) {
+    document.querySelectorAll('.top nav a').forEach(a => a.toggleAttribute('aria-current', a.dataset.v === v));
+  }
+  const back = '<a class="back" href="#">Back to the river</a>';
+
+  async function river() {
+    nav('river'); document.body.classList.remove('reading');
+    const list = await loadIndex();
+    if (!list.length) { view.innerHTML = '<p class="empty">The river is quiet. The first thought will appear here.</p>'; return; }
+    view.innerHTML = '<ul class="river">' + list.map(t => t.locked
+      ? `<li class="locked"><a href="#${esc(t.slug)}"><h2>A locked thought</h2><p>Open it with its key.</p></a></li>`
+      : `<li><a href="#${esc(t.slug)}"><h2>${esc(t.title)}</h2><p>${esc(t.excerpt)}</p></a>${t.tags?.length ? '<div class="tags">' + t.tags.map(g => `<span>${esc(g)}</span>`).join('') + '</div>' : ''}</li>`).join('') + '</ul>';
+  }
+
+  async function thought(slug) {
+    nav(''); document.body.classList.add('reading');
+    const list = await loadIndex();
+    const t = list.find(x => x.slug === slug);
+    if (!t) { view.innerHTML = '<p class="empty">This thought has flowed on, or was never here.</p>' + back; return; }
+    if (t.locked) {
+      view.innerHTML = `<article><h2 class="t">A locked thought</h2><form class="unlock" id="u"><label for="k" style="flex-basis:100%">Key</label><input id="k" type="password" autocomplete="off" required><button>Open</button></form><p class="msg" id="m"></p></article>` + back;
+      document.getElementById('u').addEventListener('submit', async e => {
+        e.preventDefault();
+        const m = document.getElementById('m'); m.textContent = 'Opening…';
+        try {
+          const box = await get(`posts/${slug}.json`, 'json');
+          const o = await Lock.open(box, document.getElementById('k').value);
+          view.innerHTML = `<article><h2 class="t">${esc(o.title)}</h2><div class="prose">${md(o.body)}</div></article>` + back;
+        } catch { m.textContent = 'That key does not open this thought.'; }
+      });
+      return;
+    }
+    const body = await get(`posts/${slug}.md`);
+    view.innerHTML = `<article><h2 class="t">${esc(t.title)}</h2><div class="prose">${md(body)}</div></article>` + back;
+    document.title = t.title + ' · Vasu';
+  }
+
+  async function shelf() {
+    nav('shelf'); document.body.classList.add('reading');
+    const b = (await get('posts/shelf.json', 'json')).books || [];
+    view.innerHTML = '<article><h2 class="t">Shelf</h2>' + (b.length
+      ? '<ul class="books">' + b.map(x => `<li><b>${esc(x.title)}</b><i>${esc(x.author)}</i>${x.line ? `<p>${esc(x.line)}</p>` : ''}</li>`).join('') + '</ul>'
+      : '<p class="empty">No books on the shelf yet. The next one I read goes here.</p>') + '</article>' + back;
+  }
+
+  async function now() {
+    nav('now'); document.body.classList.add('reading');
+    view.innerHTML = `<article><h2 class="t">Flowing now</h2><div class="prose">${md(await get('posts/now.md'))}</div></article>` + back;
+  }
+
+  async function route() {
+    const h = decodeURIComponent(location.hash.slice(1));
+    document.title = 'Vasu';
+    try {
+      if (!h) await river();
+      else if (h === 'shelf') await shelf();
+      else if (h === 'flowing-now') await now();
+      else await thought(h);
+    } catch { view.innerHTML = '<p class="empty">The river could not be reached. Check your connection and reload.</p>'; }
+    if (h) document.querySelector('main').scrollIntoView({ block: 'start' });
+  }
+  addEventListener('hashchange', route);
+  route();
+}
+</script>
+</body>
+</html>
