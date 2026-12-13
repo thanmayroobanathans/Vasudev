@@ -1,6 +1,11 @@
 {
   "books": [
     {
+      "title": "Make Your Bed Book",
+      "author": "William H. McRaven",
+      "line": "In my list to read"
+    },
+    {
       "title": "Siddhartha",
       "author": "Hermann Hesse",
       "line": "I am reading..."
